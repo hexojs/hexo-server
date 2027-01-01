@@ -24,7 +24,9 @@ Option | Description | Default
 `-p`, `--port` | Override the default port. | 4000
 `-s`, `--static` | Only serve static files. | false
 `-l`, `--log [format]` | Enable logger. Override log format. | false
-`-o`, `--open` | Immediately open the server url in your default web browser. | false
+`-o`, `--open [path]` | Open the site root or a page relative to it in your default web browser. | false
+
+For example, `hexo server --open admin/` opens `/blog/admin/` when the site root is `/blog/`. Use `hexo server --open` without a path to open the site root.
 
 ## Options
 

@@ -348,8 +348,27 @@ describe('server', () => {
     return serverModule.__with__({
       open: spy
     })(async () => {
-      return Promise.using(prepareServerModule({open: true}), app => {
-        spy.called.should.be.true;
+      return Promise.using(prepareServerModule({ ip: '127.0.0.1', open: true }), app => {
+        spy.calledOnceWithExactly(`http://127.0.0.1:${app.address().port}/`).should.be.true;
+      });
+    });
+  });
+
+  it('opens the requested page under the configured root', () => {
+    hexo.config.root = '/blog/';
+    const spy = sinon.spy();
+    return serverModule.__with__({ open: spy })(() => {
+      return Promise.using(prepareServerModule({ ip: '127.0.0.1', open: '/admin/?tab=posts#new' }), app => {
+        spy.calledOnceWithExactly(`http://127.0.0.1:${app.address().port}/blog/admin/?tab=posts#new`).should.be.true;
+      });
+    });
+  });
+
+  it('accepts a relative page with the short open option', () => {
+    const spy = sinon.spy();
+    return serverModule.__with__({ open: spy })(() => {
+      return Promise.using(prepareServerModule({ ip: '127.0.0.1', o: 'archives/' }), app => {
+        spy.calledOnceWithExactly(`http://127.0.0.1:${app.address().port}/archives/`).should.be.true;
       });
     });
   });
